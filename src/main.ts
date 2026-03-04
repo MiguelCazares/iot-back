@@ -7,7 +7,7 @@ async function bootstrap() {
   app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.MQTT,
     options: {
-      url: 'mqtt://broker.hivemq.com:1883',
+      url: 'mqtt://192.168.1.150:1883',
     },
   });
   await app.startAllMicroservices();
