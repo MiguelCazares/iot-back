@@ -25,11 +25,14 @@
     "@nestjs/microservices": "^11.1.15",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/platform-socket.io": "^11.1.15",
+    "@nestjs/typeorm": "^11.0.0",
     "@nestjs/websockets": "^11.1.15",
     "mqtt": "^5.15.0",
+    "pg": "^8.19.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "socket.io": "^4.8.3"
+    "socket.io": "^4.8.3",
+    "typeorm": "^0.3.28"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

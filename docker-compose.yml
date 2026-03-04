@@ -1,0 +1,30 @@
+services:
+  iot-messages-db:
+    image: postgres:latest
+    container_name: iot-messages-db
+    ports:
+      - '53312:5432'
+    volumes:
+      - postgresdb:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: iot_messages
+
+  iot-messages-test-db:
+    image: postgres:latest
+    container_name: iot-messages-test-db
+    ports:
+      - '53313:5432'
+    volumes:
+      - postgresdb_test:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: iot_messages_test
+
+volumes:
+  postgresdb:
+    driver: local
+  postgresdb_test:
+    driver: local
