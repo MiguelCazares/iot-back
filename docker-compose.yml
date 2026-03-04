@@ -1,21 +1,32 @@
+# docker-compose.yml — Infraestructura de base de datos para desarrollo y pruebas.
+#
+# Levanta dos instancias de PostgreSQL:
+#   - iot-messages-db:      base de datos principal (puerto 53312)
+#   - iot-messages-test-db: base de datos exclusiva para pruebas e2e (puerto 53313)
+#
+# Iniciar con: docker compose up -d
+
 services:
+
+  # Base de datos principal usada por la aplicación en desarrollo
   iot-messages-db:
     image: postgres:latest
     container_name: iot-messages-db
     ports:
-      - '53312:5432'
+      - '53312:5432'     # Puerto del host : puerto interno del contenedor
     volumes:
-      - postgresdb:/var/lib/postgresql
+      - postgresdb:/var/lib/postgresql  # Volumen persistente para no perder datos al reiniciar
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: secret
-      POSTGRES_DB: iot_messages
+      POSTGRES_DB: iot_messages         # Nombre de la base de datos que crea automáticamente
 
+  # Base de datos aislada para pruebas end-to-end (no afecta datos de desarrollo)
   iot-messages-test-db:
     image: postgres:latest
     container_name: iot-messages-test-db
     ports:
-      - '53313:5432'
+      - '53313:5432'     # Puerto diferente para evitar conflicto con la DB principal
     volumes:
       - postgresdb_test:/var/lib/postgresql
     environment:
@@ -23,6 +34,7 @@ services:
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: iot_messages_test
 
+# Volúmenes Docker gestionados localmente para persistencia de datos
 volumes:
   postgresdb:
     driver: local
